@@ -54,17 +54,17 @@ const NotificationCard = ({ notification, compact = false }) => {
 
   if (compact) {
     return (
-      <div className={`p-3 rounded-lg ${bgColor} border border-surface`}>
+      <div className={`p-3 rounded-lg ${bgColor} border border-surface hover:border-opacity-60 transition-all duration-300 cursor-pointer group animate-slide-up`}>
         <div className="flex items-start space-x-3">
-          <Icon size={16} className={`${iconColor} mt-0.5 flex-shrink-0`} />
+          <Icon size={16} className={`${iconColor} mt-0.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110`} />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium truncate">{notification.message}</p>
-            <p className="text-xs text-text-secondary mt-1">
+            <p className="text-sm font-medium truncate transition-colors duration-300 group-hover:text-text-primary">{notification.message}</p>
+            <p className="text-xs text-text-secondary mt-1 transition-colors duration-300 group-hover:text-text-primary">
               {formatDistanceToNow(notification.timestamp, { addSuffix: true })}
             </p>
           </div>
           {notification.status === 'unread' && (
-            <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0 mt-1"></div>
+            <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0 mt-1 animate-pulse"></div>
           )}
         </div>
       </div>
@@ -72,24 +72,24 @@ const NotificationCard = ({ notification, compact = false }) => {
   }
 
   return (
-    <div className={`p-4 rounded-lg ${bgColor} border border-surface hover:border-opacity-60 transition-colors`}>
+    <div className={`p-4 rounded-lg ${bgColor} border border-surface hover:border-opacity-60 hover:shadow-card transition-all duration-300 cursor-pointer group animate-slide-up`}>
       <div className="flex items-start space-x-4">
-        <div className={`p-2 rounded-lg ${bgColor} ${iconColor}`}>
+        <div className={`p-2 rounded-lg ${bgColor} ${iconColor} transition-all duration-300 group-hover:scale-110`}>
           <Icon size={20} />
         </div>
         
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between">
             <div className="flex-1">
-              <p className="font-medium mb-1">{notification.message}</p>
-              <div className="flex items-center space-x-4 text-sm text-text-secondary">
+              <p className="font-medium mb-1 transition-colors duration-300 group-hover:text-text-primary">{notification.message}</p>
+              <div className="flex items-center space-x-4 text-sm text-text-secondary transition-colors duration-300 group-hover:text-text-primary">
                 <span>{formatDistanceToNow(notification.timestamp, { addSuffix: true })}</span>
                 <span className="capitalize">{notification.type.replace('-', ' ')}</span>
               </div>
             </div>
             
             {notification.status === 'unread' && (
-              <div className="w-3 h-3 bg-primary rounded-full flex-shrink-0 mt-1"></div>
+              <div className="w-3 h-3 bg-primary rounded-full flex-shrink-0 mt-1 animate-pulse"></div>
             )}
           </div>
           

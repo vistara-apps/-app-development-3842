@@ -14,12 +14,19 @@ function App() {
   const [activeView, setActiveView] = useState('dashboard')
   const [notifications, setNotifications] = useState([])
   const [tradingData, setTradingData] = useState(null)
+  const [isLoading, setIsLoading] = useState(false)
 
   useEffect(() => {
     // Initialize mock data when user is connected
     if (user) {
-      const mockData = generateMockData()
-      setTradingData(mockData)
+      setIsLoading(true)
+      
+      // Simulate loading delay for better UX demonstration
+      const loadingTimer = setTimeout(() => {
+        const mockData = generateMockData()
+        setTradingData(mockData)
+        setIsLoading(false)
+      }, 1500)
       
       // Simulate real-time notifications
       const notificationTimer = setInterval(() => {
@@ -27,7 +34,10 @@ function App() {
         setNotifications(prev => [newNotification, ...prev].slice(0, 10))
       }, 30000) // New notification every 30 seconds
 
-      return () => clearInterval(notificationTimer)
+      return () => {
+        clearInterval(notificationTimer)
+        clearTimeout(loadingTimer)
+      }
     }
   }, [user])
 
@@ -69,7 +79,7 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-bg text-text-primary">
+    <div className="min-h-screen bg-bg text-text-primary animate-fade-in">
       <Header 
         user={user}
         activeView={activeView}
@@ -83,6 +93,7 @@ function App() {
             user={user}
             tradingData={tradingData}
             notifications={notifications}
+            isLoading={isLoading}
           />
         )}
         
@@ -97,6 +108,7 @@ function App() {
           <TradingAnalysis 
             user={user}
             tradingData={tradingData}
+            isLoading={isLoading}
           />
         )}
       </main>

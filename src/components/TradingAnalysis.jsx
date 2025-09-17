@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
 import { BarChart3, TrendingUp, TrendingDown, Target, Clock, AlertTriangle, Calendar } from 'lucide-react'
 import TradingChart from './TradingChart'
+import { SkeletonChart, SkeletonCard } from './SkeletonLoader'
 
-const TradingAnalysis = ({ user, tradingData }) => {
+const TradingAnalysis = ({ user, tradingData, isLoading = false }) => {
   const [timeframe, setTimeframe] = useState('7d')
   
   const timeframes = [
@@ -45,22 +46,22 @@ const TradingAnalysis = ({ user, tradingData }) => {
   ]
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between space-y-4 sm:space-y-0">
+    <div className="space-y-6 animate-fade-in">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between space-y-4 sm:space-y-0 animate-slide-up">
         <div>
           <h2 className="text-2xl font-bold">Trading Analysis</h2>
           <p className="text-text-secondary">Deep insights into your trading performance and patterns</p>
         </div>
         
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-2 flex-wrap gap-2">
           {timeframes.map(({ value, label }) => (
             <button
               key={value}
               onClick={() => setTimeframe(value)}
-              className={`px-4 py-2 rounded-lg transition-colors ${
+              className={`px-4 py-2 rounded-lg transition-all duration-300 hover:scale-105 ${
                 timeframe === value
-                  ? 'bg-primary text-white'
-                  : 'bg-surface hover:bg-opacity-80 text-text-secondary'
+                  ? 'bg-primary text-white shadow-glow'
+                  : 'bg-surface hover:bg-opacity-80 text-text-secondary hover:text-text-primary'
               }`}
             >
               {label}
@@ -71,37 +72,45 @@ const TradingAnalysis = ({ user, tradingData }) => {
 
       {/* Performance Overview */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-surface rounded-xl p-6 shadow-card">
-          <h3 className="text-lg font-semibold mb-4">Performance Metrics</h3>
-          {tradingData && <TradingChart data={tradingData.chartData} />}
-        </div>
+        {isLoading ? (
+          <SkeletonChart />
+        ) : (
+          <div className="bg-surface rounded-xl p-6 shadow-card hover:shadow-card-hover transition-all duration-300 animate-slide-up">
+            <h3 className="text-lg font-semibold mb-4">Performance Metrics</h3>
+            {tradingData && <TradingChart data={tradingData.chartData} />}
+          </div>
+        )}
 
         <div className="space-y-4">
-          <div className="bg-surface rounded-xl p-6 shadow-card">
-            <h3 className="text-lg font-semibold mb-4">Key Statistics</h3>
-            <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <span className="text-text-secondary">Total Trades</span>
-                <span className="font-semibold">{tradingData?.totalTrades || 0}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-text-secondary">Win Rate</span>
-                <span className="font-semibold text-accent">{tradingData?.winRate || 0}%</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-text-secondary">Avg. Trade Size</span>
-                <span className="font-semibold">${tradingData?.avgTradeSize || 0}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-text-secondary">Best Day</span>
-                <span className="font-semibold text-accent">+${tradingData?.bestDay || 0}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-text-secondary">Worst Day</span>
-                <span className="font-semibold text-red-400">-${tradingData?.worstDay || 0}</span>
+          {isLoading ? (
+            <SkeletonCard />
+          ) : (
+            <div className="bg-surface rounded-xl p-6 shadow-card hover:shadow-card-hover transition-all duration-300 animate-slide-up">
+              <h3 className="text-lg font-semibold mb-4">Key Statistics</h3>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center group cursor-pointer">
+                  <span className="text-text-secondary group-hover:text-text-primary transition-colors duration-300">Total Trades</span>
+                  <span className="font-semibold group-hover:scale-105 transition-transform duration-300">{tradingData?.totalTrades || 0}</span>
+                </div>
+                <div className="flex justify-between items-center group cursor-pointer">
+                  <span className="text-text-secondary group-hover:text-text-primary transition-colors duration-300">Win Rate</span>
+                  <span className="font-semibold text-accent group-hover:scale-105 transition-transform duration-300">{tradingData?.winRate || 0}%</span>
+                </div>
+                <div className="flex justify-between items-center group cursor-pointer">
+                  <span className="text-text-secondary group-hover:text-text-primary transition-colors duration-300">Avg. Trade Size</span>
+                  <span className="font-semibold group-hover:scale-105 transition-transform duration-300">${tradingData?.avgTradeSize || 0}</span>
+                </div>
+                <div className="flex justify-between items-center group cursor-pointer">
+                  <span className="text-text-secondary group-hover:text-text-primary transition-colors duration-300">Best Day</span>
+                  <span className="font-semibold text-accent group-hover:scale-105 transition-transform duration-300">+${tradingData?.bestDay || 0}</span>
+                </div>
+                <div className="flex justify-between items-center group cursor-pointer">
+                  <span className="text-text-secondary group-hover:text-text-primary transition-colors duration-300">Worst Day</span>
+                  <span className="font-semibold text-red-400 group-hover:scale-105 transition-transform duration-300">-${tradingData?.worstDay || 0}</span>
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
 

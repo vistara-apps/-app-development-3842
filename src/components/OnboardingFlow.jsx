@@ -52,10 +52,10 @@ const OnboardingFlow = ({ onComplete }) => {
 
   return (
     <div className="w-full px-4 max-w-lg mx-auto min-h-screen flex items-center justify-center">
-      <div className="w-full">
+      <div className="w-full animate-fade-in">
         {step === 1 && (
-          <div className="text-center space-y-6">
-            <div className="w-16 h-16 bg-gradient-to-br from-primary to-accent rounded-xl mx-auto flex items-center justify-center">
+          <div className="text-center space-y-6 animate-slide-up">
+            <div className="w-16 h-16 bg-gradient-to-br from-primary to-accent rounded-xl mx-auto flex items-center justify-center shadow-glow animate-pulse-glow">
               <BarChart3 size={32} className="text-white" />
             </div>
             
@@ -94,18 +94,18 @@ const OnboardingFlow = ({ onComplete }) => {
 
             <button
               onClick={handleFarcasterConnect}
-              className="w-full bg-primary text-white py-3 px-6 rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center space-x-2"
+              className="w-full bg-primary text-white py-3 px-6 rounded-lg hover:opacity-90 hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2 shadow-glow font-medium"
             >
-              <Smartphone size={20} />
+              <Smartphone size={20} className="transition-transform duration-300 group-hover:scale-110" />
               <span>Connect Farcaster</span>
             </button>
           </div>
         )}
 
         {step === 2 && (
-          <div className="space-y-6">
+          <div className="space-y-6 animate-slide-up">
             <div className="text-center">
-              <CheckCircle size={48} className="text-accent mx-auto mb-4" />
+              <CheckCircle size={48} className="text-accent mx-auto mb-4 animate-scale-in" />
               <h2 className="text-2xl font-bold">Connected Successfully!</h2>
               <p className="text-text-secondary">Now let's set up your notifications</p>
             </div>
